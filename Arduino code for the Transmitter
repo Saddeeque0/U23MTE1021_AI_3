@@ -1,0 +1,41 @@
+// Button pins
+int moveButton = 2;
+int leftButton = 3;
+int rightButton = 4;
+int stopButton = 5;
+ 
+void setup() {
+ 
+ pinMode(moveButton, INPUT_PULLUP);
+ pinMode(leftButton, INPUT_PULLUP);
+ pinMode(rightButton, INPUT_PULLUP);
+ pinMode(stopButton, INPUT_PULLUP);
+ 
+ Serial.begin(9600);
+}
+ 
+void loop() {
+ 
+ if (digitalRead(moveButton) == LOW) {
+   Serial.write('F');
+   delay(200);
+ }
+ 
+ else if (digitalRead(leftButton) == LOW) {
+   Serial.write('L');
+   delay(200);
+ }
+ 
+ else if (digitalRead(rightButton) == LOW) {
+   Serial.write('R');
+   delay(200);
+ }
+ 
+ else if (digitalRead(stopButton) == LOW) {
+   Serial.write('S');
+   delay(200);
+ }
+ 
+}
+ 
+ 
