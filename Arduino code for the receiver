@@ -1,0 +1,68 @@
+// LED pins
+int frontLeft = 2;
+int frontRight = 3;
+int backLeft = 4;
+int backRight = 5;
+ 
+char command;
+ 
+void setup() {
+ 
+ pinMode(frontLeft, OUTPUT);
+ pinMode(frontRight, OUTPUT);
+ pinMode(backLeft, OUTPUT);
+ pinMode(backRight, OUTPUT);
+ 
+ Serial.begin(9600);
+ 
+}
+ 
+void loop() {
+ 
+ if (Serial.available() > 0) {
+ 
+   command = Serial.read();
+ 
+   // FORWARD
+   if (command == 'F') {
+ 
+     digitalWrite(frontLeft, HIGH);
+     digitalWrite(frontRight, HIGH);
+     digitalWrite(backLeft, HIGH);
+     digitalWrite(backRight, HIGH);
+ 
+   }
+ 
+   // LEFT TURN
+   else if (command == 'L') {
+ 
+     digitalWrite(frontLeft, LOW);
+     digitalWrite(backLeft, LOW);
+ 
+     digitalWrite(frontRight, HIGH);
+     digitalWrite(backRight, HIGH);
+ 
+   }
+ 
+   // RIGHT TURN
+   else if (command == 'R') {
+ 
+     digitalWrite(frontLeft, HIGH);
+     digitalWrite(backLeft, HIGH);
+ 
+     digitalWrite(frontRight, LOW);
+     digitalWrite(backRight, LOW);
+ 
+   }
+ 
+   // STOP
+   else if (command == 'S') {
+ 
+     digitalWrite(frontLeft, LOW);
+     digitalWrite(frontRight, LOW);
+     digitalWrite(backLeft, LOW);
+     digitalWrite(backRight, LOW);
+ 
+   }
+ 
+ }
